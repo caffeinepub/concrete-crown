@@ -1,0 +1,318 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Concrete Crown Font Faces ─────────────────────────────── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.25rem;
+
+    /* ─── Concrete Crown Design Tokens ─────────────── */
+    /* Core: Near-black gritty city palette */
+    --background: 0.08 0.005 270;
+    --foreground: 0.94 0.01 90;
+
+    --card: 0.11 0.008 260;
+    --card-foreground: 0.92 0.01 90;
+
+    --popover: 0.13 0.008 260;
+    --popover-foreground: 0.92 0.01 90;
+
+    /* Primary: Blood orange ember */
+    --primary: 0.62 0.22 38;
+    --primary-foreground: 0.97 0.01 90;
+
+    /* Secondary: Neon cyan */
+    --secondary: 0.75 0.18 195;
+    --secondary-foreground: 0.08 0.005 270;
+
+    /* Muted: Dark charcoal */
+    --muted: 0.15 0.006 260;
+    --muted-foreground: 0.55 0.01 260;
+
+    /* Accent: Electric cyan highlight */
+    --accent: 0.72 0.2 200;
+    --accent-foreground: 0.08 0.005 270;
+
+    /* Destructive: Deep crimson */
+    --destructive: 0.55 0.25 25;
+    --destructive-foreground: 0.97 0.01 90;
+
+    --border: 0.22 0.01 260;
+    --input: 0.16 0.008 260;
+    --ring: 0.62 0.22 38;
+
+    /* Charts */
+    --chart-1: 0.62 0.22 38;
+    --chart-2: 0.72 0.2 200;
+    --chart-3: 0.55 0.18 150;
+    --chart-4: 0.68 0.2 60;
+    --chart-5: 0.58 0.22 280;
+
+    /* Sidebar */
+    --sidebar: 0.10 0.007 265;
+    --sidebar-foreground: 0.92 0.01 90;
+    --sidebar-primary: 0.62 0.22 38;
+    --sidebar-primary-foreground: 0.97 0.01 90;
+    --sidebar-accent: 0.72 0.2 200;
+    --sidebar-accent-foreground: 0.08 0.005 270;
+    --sidebar-border: 0.22 0.01 260;
+    --sidebar-ring: 0.62 0.22 38;
+
+    /* Custom game tokens */
+    --ember: 0.62 0.22 38;
+    --ember-bright: 0.70 0.24 38;
+    --ember-dim: 0.42 0.18 35;
+    --cyan-neon: 0.82 0.18 195;
+    --cyan-dim: 0.45 0.12 195;
+    --concrete: 0.25 0.008 260;
+    --steel: 0.35 0.01 260;
+    --void: 0.06 0.004 270;
+  }
+
+  /* Always dark — this is a game site */
+  html {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Cabinet Grotesk", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  /* Neon glow utilities */
+  .glow-ember {
+    box-shadow:
+      0 0 8px oklch(0.62 0.22 38 / 0.4),
+      0 0 24px oklch(0.62 0.22 38 / 0.2);
+  }
+
+  .glow-cyan {
+    box-shadow:
+      0 0 8px oklch(0.82 0.18 195 / 0.4),
+      0 0 24px oklch(0.82 0.18 195 / 0.2);
+  }
+
+  .glow-text-ember {
+    text-shadow:
+      0 0 12px oklch(0.62 0.22 38 / 0.6),
+      0 0 36px oklch(0.62 0.22 38 / 0.3);
+  }
+
+  .glow-text-cyan {
+    text-shadow:
+      0 0 12px oklch(0.82 0.18 195 / 0.6),
+      0 0 36px oklch(0.82 0.18 195 / 0.3);
+  }
+
+  /* Concrete texture overlay */
+  .concrete-bg {
+    background-image:
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+
+  /* Section divider — neon crack line */
+  .section-divider {
+    position: relative;
+  }
+
+  .section-divider::before {
+    content: "";
+    display: block;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      oklch(0.62 0.22 38 / 0.6) 20%,
+      oklch(0.82 0.18 195 / 0.8) 50%,
+      oklch(0.62 0.22 38 / 0.6) 80%,
+      transparent
+    );
+    box-shadow: 0 0 8px oklch(0.82 0.18 195 / 0.4);
+    margin-bottom: 4rem;
+  }
+
+  /* Grid crack pattern background */
+  .grid-crack {
+    background-image:
+      linear-gradient(oklch(0.82 0.18 195 / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.82 0.18 195 / 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Industrial heading style */
+  .heading-industrial {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Gang card glow on hover variants */
+  .gang-glow-gold:hover {
+    border-color: oklch(0.75 0.17 85);
+    box-shadow:
+      0 0 12px oklch(0.75 0.17 85 / 0.35),
+      0 0 32px oklch(0.75 0.17 85 / 0.15);
+  }
+
+  .gang-glow-cyan:hover {
+    border-color: oklch(0.82 0.18 195);
+    box-shadow:
+      0 0 12px oklch(0.82 0.18 195 / 0.4),
+      0 0 32px oklch(0.82 0.18 195 / 0.2);
+  }
+
+  .gang-glow-navy:hover {
+    border-color: oklch(0.45 0.1 240);
+    box-shadow:
+      0 0 12px oklch(0.45 0.1 240 / 0.4),
+      0 0 32px oklch(0.45 0.1 240 / 0.2);
+  }
+
+  .gang-glow-red:hover {
+    border-color: oklch(0.62 0.22 25);
+    box-shadow:
+      0 0 12px oklch(0.62 0.22 25 / 0.4),
+      0 0 32px oklch(0.62 0.22 25 / 0.2);
+  }
+
+  .gang-glow-green:hover {
+    border-color: oklch(0.5 0.15 150);
+    box-shadow:
+      0 0 12px oklch(0.5 0.15 150 / 0.35),
+      0 0 32px oklch(0.5 0.15 150 / 0.15);
+  }
+
+  .gang-glow-blue:hover {
+    border-color: oklch(0.65 0.2 230);
+    box-shadow:
+      0 0 12px oklch(0.65 0.2 230 / 0.4),
+      0 0 32px oklch(0.65 0.2 230 / 0.2);
+  }
+
+  /* Gang card left-border accent stripes */
+  .gang-stripe-gold {
+    border-left: 3px solid oklch(0.75 0.17 85 / 0.7);
+  }
+  .gang-stripe-cyan {
+    border-left: 3px solid oklch(0.82 0.18 195 / 0.7);
+  }
+  .gang-stripe-navy {
+    border-left: 3px solid oklch(0.45 0.1 240 / 0.7);
+  }
+  .gang-stripe-red {
+    border-left: 3px solid oklch(0.62 0.22 25 / 0.7);
+  }
+  .gang-stripe-green {
+    border-left: 3px solid oklch(0.5 0.15 150 / 0.7);
+  }
+  .gang-stripe-blue {
+    border-left: 3px solid oklch(0.65 0.2 230 / 0.7);
+  }
+
+  /* Hero CTA primary ember button — animated glow pulse */
+  .btn-ember-cta {
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 0 12px oklch(0.62 0.22 38 / 0.5),
+      0 0 32px oklch(0.62 0.22 38 / 0.25),
+      inset 0 1px 0 oklch(1 0 0 / 0.12);
+    transition:
+      box-shadow 0.25s ease,
+      background-color 0.2s ease,
+      transform 0.15s ease;
+  }
+  .btn-ember-cta:hover {
+    box-shadow:
+      0 0 20px oklch(0.70 0.24 38 / 0.7),
+      0 0 48px oklch(0.62 0.22 38 / 0.4),
+      inset 0 1px 0 oklch(1 0 0 / 0.16);
+    transform: translateY(-1px);
+  }
+  .btn-ember-cta:active {
+    transform: translateY(0);
+  }
+
+  /* Hero CTA outline cyan button */
+  .btn-cyan-outline {
+    position: relative;
+    border: 1px solid oklch(0.82 0.18 195 / 0.55);
+    background: transparent;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.25s ease,
+      transform 0.15s ease;
+  }
+  .btn-cyan-outline:hover {
+    background: oklch(0.82 0.18 195 / 0.08);
+    border-color: oklch(0.82 0.18 195 / 0.85);
+    box-shadow:
+      0 0 10px oklch(0.82 0.18 195 / 0.3),
+      0 0 24px oklch(0.82 0.18 195 / 0.12),
+      inset 0 0 12px oklch(0.82 0.18 195 / 0.05);
+    transform: translateY(-1px);
+  }
+  .btn-cyan-outline:active {
+    transform: translateY(0);
+  }
+
+  /* Typography: larger section subtitle distinction */
+  .section-subtitle-label {
+    font-family: "Geist Mono", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: oklch(0.55 0.01 260);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+  .section-subtitle-label::before,
+  .section-subtitle-label::after {
+    content: "";
+    display: inline-block;
+    width: 2rem;
+    height: 1px;
+    background: oklch(0.55 0.01 260 / 0.4);
+  }
+}
